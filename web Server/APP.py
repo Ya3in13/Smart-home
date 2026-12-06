@@ -1,11 +1,21 @@
 from flask import Flask, render_template, redirect, url_for, request, jsonify
 
+import logging
+
+logging.basicConfig(
+    filename='app.log',
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(message)s'
+)
+logger = logging.getLogger(__name__)
+
 app = Flask(__name__)
+
 
 # شبیه‌سازی وضعیت دستگاه‌ها
 username= "YASIN"
-project= "FRA"
-name= "GILE"
+project= "M"
+name= "HA"
 devices = {
     "light": {"status": "on", "intensity": 80},
     "ac": {"status": "cooling", "temp": 23},
@@ -43,4 +53,5 @@ def get_devices():
     return jsonify(devices)
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8000, debug=True)
+    # Run without Flask debugger in production; logs go to app.log
+    app.run(host='0.0.0.0', port=8000, debug=False)
